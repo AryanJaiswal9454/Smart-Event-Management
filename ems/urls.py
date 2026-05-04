@@ -14,21 +14,33 @@ urlpatterns = [
     # ── Dashboard ──────────────────────────────
     path('dashboard/', views.dashboard, name='dashboard'),
 
-    # ── Events (Public) ────────────────────────
-    path('events/', views.event_list, name='event_list'),
-    path('events/<slug:slug>/', views.event_detail, name='event_detail'),
+    
+   
 
     # ── Events (Manager/Admin) ─────────────────
     path('events/create/', views.event_create, name='event_create'),
     path('events/<slug:slug>/edit/', views.event_edit, name='event_edit'),
     path('events/<slug:slug>/delete/', views.event_delete, name='event_delete'),
-    path('my-events/', views.manager_events, name='manager_events'),
 
-    # ── Registrations ──────────────────────────
+    # ── Registrations (event specific) ──────────────────────────
     path('events/<slug:slug>/register/', views.register_for_event, name='register_for_event'),
-    path('registrations/<str:reg_id>/cancel/', views.cancel_registration, name='cancel_registration'),
-    path('my-registrations/', views.my_registrations, name='my_registrations'),
     path('events/<slug:slug>/attendees/', views.event_registrations, name='event_registrations'),
+    
+    # ── Events (Public) ────────────────────────
+    path('events/', views.event_list, name='event_list'),
+    
+    #_____________ the last rout of events_________________
+     path('events/<slug:slug>/', views.event_detail, name='event_detail'),
+    
+    #--------- User Event views
+    path('my-events/', views.manager_events, name='manager_events'),
+    path('my-registrations/', views.my_registrations, name='my_registrations'),
+    
+    #_____________registration general____________
+    path('registrations/<str:reg_id>/cancel/', views.cancel_registration, name='cancel_registration'),
+    
+    
+    
 
     # ── Analytics ──────────────────────────────
     path('analytics/', views.analytics_dashboard, name='analytics_dashboard'),

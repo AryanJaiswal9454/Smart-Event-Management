@@ -49,6 +49,9 @@ python manage.py seed_data
 
 # 5. Start development server
 python manage.py runserver
+
+#EventManagement app password ==>   wsuw yrsq plyg cofy
+
 ```
 
 Open **http://127.0.0.1:8000** in your browser.
